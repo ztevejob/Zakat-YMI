@@ -566,33 +566,35 @@
                 </div>
                 
                 <form @submit.prevent="submitTransaction" class="space-y-4">
-                    <!-- Field Umum 1: Petugas Panitia (Otomatis Dikelompokkan per Sie) -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-bold text-[#074F29]">Nama Petugas Penerima (Sesuai Bidang / Sie)</label>
-                            <span class="text-[10px] font-bold text-[#9D7328]"
-                                x-text="formMode === 'zakat' ? 'Prioritas: Sie Zakat Fitrah & Maal' : (formMode === 'takjil' ? 'Prioritas: Sie Ta’jil' : 'Prioritas: Sie Megengan')"></span>
-                        </div>
-                        <select x-model="form.petugas" required 
-                            class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
-                            <option value="">-- Pilih Petugas Penerima --</option>
-                            <template x-for="group in groupedPetugasForForm" :key="group.label">
-                                <optgroup :label="group.label">
-                                    <template x-for="p in group.members" :key="p">
-                                        <option :value="p" x-text="p"></option>
-                                    </template>
-                                </optgroup>
-                            </template>
-                        </select>
-                    </div>
-
-                    <!-- Field Umum 2: Tanggal, Nama Muzakki/Donatur, No. WA -->
+                    <!-- Baris 1: Petugas Penerima & Tanggal Transaksi Bersebelahan -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <label class="block text-xs font-bold text-[#074F29]">Nama Petugas Penerima</label>
+                                <span class="text-[10px] font-bold text-[#9D7328] truncate"
+                                    x-text="formMode === 'zakat' ? 'Prioritas: Sie Zakat & Maal' : (formMode === 'takjil' ? 'Prioritas: Sie Ta’jil' : 'Prioritas: Sie Megengan')"></span>
+                            </div>
+                            <select x-model="form.petugas" required 
+                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                <option value="">-- Pilih Petugas Penerima --</option>
+                                <template x-for="group in groupedPetugasForForm" :key="group.label">
+                                    <optgroup :label="group.label">
+                                        <template x-for="p in group.members" :key="p">
+                                            <option :value="p" x-text="p"></option>
+                                        </template>
+                                    </optgroup>
+                                </template>
+                            </select>
+                        </div>
                         <div>
                             <label class="block text-xs font-bold text-[#074F29] mb-1">Tanggal Transaksi</label>
                             <input type="date" x-model="form.tanggalTransaksi" required 
                                 class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
                         </div>
+                    </div>
+
+                    <!-- Baris 2: Nama Muzakki/Donatur & No. Telepon / WA -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-[#074F29] mb-1" x-text="formMode === 'zakat' ? 'Nama Muzakki' : 'Nama Donatur / Penyumbang'"></label>
                             <input type="text" x-model="form.nama" required :placeholder="formMode === 'zakat' ? 'Bapak Ahmad' : (formMode === 'takjil' ? 'Ibu Siti / Warga RT 03' : 'Bapak Budi / Warga RT 02')" 
