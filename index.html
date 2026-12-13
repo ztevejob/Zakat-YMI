@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panitia Hari Besar Islam - Yayasan Masjid Istiqbal Surabaya</title>
+    <title>Panitia Bulan Suci Ramadhan 1448H / 2027M - Yayasan Masjid Istiqbal Surabaya</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -52,7 +52,7 @@
         .bg-nu-header {
             background: linear-gradient(95deg, #074F29 0%, #0A6938 62%, #B58938 100%);
         }
-        /* Pola Geometri Islami Halus untuk Splash Screen PHBI Ramadhan */
+        /* Pola Geometri Islami Halus untuk Splash Screen Ramadhan */
         .bg-islamic-pattern {
             background-color: #074F29;
             background-image: radial-gradient(circle at 20% 20%, rgba(198, 155, 70, 0.22) 0%, transparent 45%),
@@ -78,7 +78,7 @@
 </head>
 <body class="bg-gradient-to-br from-white via-[#F3F8F5] to-[#FBF6E8] text-[#074F29] min-h-screen font-sans antialiased pb-28 md:pb-12 selection:bg-[#F4DF95] selection:text-[#074F29]" x-data="zakatApp()" x-init="initApp()">
 
-    <!-- SPLASH / LOADING SCREEN NUANSA PHBI RAMADHAN -->
+    <!-- SPLASH / LOADING SCREEN NUANSA RAMADHAN 1448H / 2027M -->
     <div x-show="appBooting"
         x-transition:leave="transition ease-in-out duration-700"
         x-transition:leave-start="opacity-100 scale-100"
@@ -98,7 +98,7 @@
             <!-- Ornamen Bismillah Atas -->
             <div class="text-center pt-3 md:pt-5">
                 <p class="text-lg md:text-2xl font-bold text-[#F4DF95] tracking-wide drop-shadow">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
-                <p class="text-[10px] md:text-xs uppercase tracking-[0.25em] text-white/80 mt-1">Marhaban Ya Ramadhan</p>
+                <p class="text-[10px] md:text-xs uppercase tracking-[0.25em] text-white/80 mt-1">Marhaban Ya Ramadhan 1448H</p>
             </div>
 
             <!-- Lentera Kanan -->
@@ -117,15 +117,15 @@
                 <div class="absolute inset-0 rounded-3xl bg-[#F4DF95]/20 blur-xl"></div>
                 <div class="relative w-full h-full rounded-3xl bg-nu-gold-ribbon border-2 border-[#FFF4CC] shadow-2xl flex flex-col items-center justify-center text-[#074F29]">
                     <i class="fa-solid fa-mosque text-4xl md:text-5xl"></i>
-                    <span class="text-[9px] font-black tracking-widest uppercase mt-1 px-2 py-0.5 rounded-full bg-[#074F29] text-[#F4DF95]">PHBI RAMADHAN</span>
+                    <span class="text-[8px] font-black tracking-widest uppercase mt-1 px-2 py-0.5 rounded-full bg-[#074F29] text-[#F4DF95]">RAMADHAN 1448H</span>
                 </div>
             </div>
 
             <!-- Identitas Panitia & Yayasan -->
             <div class="space-y-1.5">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#053D20]/80 border border-[#F4DF95]/50 text-[#F4DF95] text-[11px] font-extrabold tracking-widest uppercase shadow">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#053D20]/80 border border-[#F4DF95]/50 text-[#F4DF95] text-[10px] md:text-[11px] font-extrabold tracking-wider uppercase shadow">
                     <i class="fa-solid fa-sparkles text-[10px]"></i>
-                    <span>Panitia Hari Besar Islam</span>
+                    <span>Panitia Bulan Suci Ramadhan 1448H / 2027M</span>
                 </div>
                 <h1 class="text-xl md:text-2xl font-black tracking-wider text-white drop-shadow">
                     YAYASAN MASJID ISTIQBAL
@@ -134,13 +134,13 @@
                     S U R A B A Y A
                 </p>
                 <p class="text-xs text-white/90 pt-1">
-                    Sistem Transparansi & Layanan ZIS &bull; Acara Megengan
+                    Sistem Transparansi &amp; Layanan ZIS, Takjil &amp; Megengan
                 </p>
             </div>
 
             <!-- Progress Bar & Status Loading -->
             <div class="bg-[#053D20]/75 border border-[#F4DF95]/40 rounded-2xl p-4 shadow-xl backdrop-blur-sm space-y-3">
-                <!-- Deretan Ikon Lucu Khas Ramadhan -->
+                <!-- Deretan Ikon Khas Ramadhan -->
                 <div class="flex items-center justify-around py-1 text-base md:text-lg">
                     <div class="flex flex-col items-center gap-1 transition-all duration-300"
                         :class="bootProgress >= 10 ? 'text-[#F4DF95] scale-110' : 'text-white/30'">
@@ -195,7 +195,7 @@
                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
                             class="w-full bg-nu-gold-ribbon hover:brightness-105 text-[#074F29] border border-[#FFF4CC] font-extrabold py-2.5 px-4 rounded-xl text-xs md:text-sm shadow-lg transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-door-open"></i>
-                            <span>Masuk ke Layanan PHBI & ZIS</span>
+                            <span>Masuk ke Layanan Ramadhan &amp; ZIS</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </template>
@@ -227,7 +227,7 @@
         </button>
     </div>
 
-    <!-- Modal Input PIN Petugas Amil (Pengganti prompt) -->
+    <!-- Modal Input PIN Petugas Panitia -->
     <div x-show="pinModalOpen" x-transition.opacity
         class="fixed inset-0 z-50 bg-[#074F29]/60 backdrop-blur-sm flex items-center justify-center p-4"
         style="display: none;">
@@ -237,7 +237,7 @@
                     <i class="fa-solid fa-lock text-lg"></i>
                 </div>
                 <div>
-                    <h3 class="text-base font-bold text-[#074F29]">Verifikasi Petugas Amil</h3>
+                    <h3 class="text-base font-bold text-[#074F29]">Verifikasi Petugas Panitia</h3>
                     <p class="text-xs text-[#0A6938]">Masukkan PIN untuk membuka Form Input</p>
                 </div>
             </div>
@@ -272,8 +272,8 @@
                         <i class="fa-solid fa-mosque text-2xl"></i>
                     </div>
                     <div class="truncate leading-snug">
-                        <p class="text-[11px] md:text-xs font-extrabold tracking-widest uppercase text-[#F4DF95] truncate">
-                            Panitia Hari Besar Islam
+                        <p class="text-[11px] md:text-xs font-extrabold tracking-wider uppercase text-[#F4DF95] truncate">
+                            Panitia Bulan Suci Ramadhan 1448H / 2027M
                         </p>
                         <h1 class="text-sm md:text-base font-extrabold tracking-wider text-white truncate">YAYASAN MASJID ISTIQBAL</h1>
                         <h2 class="text-xs md:text-sm font-bold tracking-[0.25em] text-[#F4DF95] truncate">S U R A B A Y A</h2>
@@ -286,7 +286,7 @@
             <!-- MENU NAVBAR DESKTOP -->
             <div class="hidden md:flex items-center gap-2">
                 <button @click="currentTab = 'summary'" :class="currentTab === 'summary' ? 'bg-nu-gold-ribbon text-[#074F29] border-[#FFF4CC] font-extrabold shadow-md' : 'bg-[#074F29]/55 text-white border-[#F4DF95]/40 hover:bg-[#074F29]/80 font-medium'" class="border px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-chart-simple" :class="currentTab === 'summary' ? 'text-[#074F29]' : 'text-[#F4DF95]'"></i> Summary & Petugas
+                    <i class="fa-solid fa-chart-simple" :class="currentTab === 'summary' ? 'text-[#074F29]' : 'text-[#F4DF95]'"></i> Summary &amp; Petugas
                 </button>
                 <button @click="checkFormPin" :class="currentTab === 'form' ? 'bg-nu-gold-ribbon text-[#074F29] border-[#FFF4CC] font-extrabold shadow-md' : 'bg-[#074F29]/55 text-white border-[#F4DF95]/40 hover:bg-[#074F29]/80 font-medium'" class="border px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
                     <i class="fa-solid fa-user-plus" :class="currentTab === 'form' ? 'text-[#074F29]' : 'text-[#F4DF95]'"></i> Input Form (PIN)
@@ -299,7 +299,7 @@
                 </button>
             </div>
 
-            <!-- Tombol Gabungan Live Server & Refresh + Export Excel -->
+            <!-- Tombol Live Server & Refresh + Export Excel -->
             <div class="flex items-center gap-2 w-full md:w-auto justify-end shrink-0">
                 <button @click="fetchDataFromServer" :disabled="loadingData" title="Status Live Server & Klik untuk Refresh Data"
                     class="bg-white/95 hover:bg-[#FBF6E8] text-[#074F29] border border-[#F4DF95] px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm shrink-0">
@@ -325,7 +325,7 @@
         <!-- TAB 1: SUMMARY & REKAPITULASI PER PETUGAS -->
         <section x-show="currentTab === 'summary'" x-transition class="space-y-6">
             <div class="bg-white border border-[#0A6938]/30 p-5 md:p-6 rounded-2xl shadow-lg space-y-6">
-                <div class="flex justify-between items-center border-b border-[#C69B46]/50 pb-3">
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-[#C69B46]/50 pb-3">
                     <div class="flex items-center gap-2 text-[#074F29] font-extrabold text-sm md:text-base">
                         <i class="fa-solid fa-chart-simple text-[#9D7328]"></i> Transparansi Rekapitulasi Server (ZIS)
                     </div>
@@ -334,7 +334,7 @@
                 <!-- 4 Kartu Utama ZIS -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="bg-gradient-to-br from-white to-[#EBF5F0] border border-[#0A6938]/35 hover:border-[#C69B46] transition p-4 rounded-xl shadow-sm">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A6938]">Fitrah (Uang, Beras & Jiwa)</p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A6938]">Fitrah (Uang, Beras &amp; Jiwa)</p>
                         <div class="mt-1 space-y-0.5">
                             <div class="text-base md:text-lg font-extrabold text-[#074F29]" x-text="formatRupiah(totalFitrahUang)"></div>
                             <div class="text-xs md:text-sm font-bold text-[#9D7328]" x-text="totalFitrahBeras + ' Kg Beras'"></div>
@@ -351,25 +351,85 @@
                     </div>
 
                     <div class="bg-gradient-to-br from-white to-[#EBF5F0] border border-[#0A6938]/35 hover:border-[#C69B46] transition p-4 rounded-xl shadow-sm">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A6938]">Infak & Sedekah</p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A6938]">Infak &amp; Sedekah</p>
                         <h3 class="text-base md:text-xl font-extrabold mt-1 text-[#074F29]" x-text="formatRupiah(totalInfak)"></h3>
-                        <p class="text-[11px] text-[#0A6938] mt-2 pt-2 border-t border-[#0A6938]/20">Operasional & Sosial Umum</p>
+                        <p class="text-[11px] text-[#0A6938] mt-2 pt-2 border-t border-[#0A6938]/20">Operasional &amp; Sosial Umum</p>
                     </div>
 
                     <div class="bg-gradient-to-br from-white to-[#FBF6E8] border border-[#C69B46]/70 hover:border-[#0A6938] transition p-4 rounded-xl shadow-sm">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#9D7328]">Fidyah & Lainnya</p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#9D7328]">Fidyah &amp; Lainnya</p>
                         <h3 class="text-base md:text-xl font-extrabold mt-1 text-[#9D7328]" x-text="formatRupiah(totalFidyah)"></h3>
-                        <p class="text-[11px] text-[#0A6938] mt-2 pt-2 border-t border-[#C69B46]/35">Tebusan Puasa & Kaffarat</p>
+                        <p class="text-[11px] text-[#0A6938] mt-2 pt-2 border-t border-[#C69B46]/35">Tebusan Puasa &amp; Kaffarat</p>
                     </div>
                 </div>
 
-                <!-- Section Khusus: Transparansi Rekapitulasi Megengan -->
+                <!-- Section Khusus: Transparansi Rekapitulasi Takjil (Ringkas + Filter Bulan Dinamis) -->
+                <div class="pt-4 border-t border-[#C69B46]/50 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-xs md:text-sm font-extrabold uppercase tracking-wider text-[#074F29] flex items-center gap-2">
+                            <i class="fa-solid fa-mug-hot text-[#9D7328]"></i> Transparansi Rekapitulasi Takjil
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="text-[11px] text-[#0A6938] font-bold flex items-center gap-1.5">
+                                <i class="fa-regular fa-calendar text-[#9D7328]"></i> Periode Bulan:
+                            </label>
+                            <select x-model="filterBulanTakjil"
+                                class="bg-white border border-[#0A6938]/40 rounded-lg px-2.5 py-1 text-[11px] text-[#074F29] font-bold focus:outline-none focus:border-[#C69B46]">
+                                <option value="">Semua Bulan</option>
+                                <template x-for="bln in availableTakjilMonths" :key="bln.value">
+                                    <option :value="bln.value" x-text="bln.label"></option>
+                                </template>
+                            </select>
+                            <button type="button" x-show="filterBulanTakjil" @click="filterBulanTakjil = ''"
+                                class="text-[10px] bg-[#FBF6E8] text-[#9D7328] border border-[#C69B46] px-2 py-1 rounded-lg font-bold hover:brightness-95">
+                                Semua Bulan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <!-- Kartu 1: Total Sumbangan Uang Takjil -->
+                        <div class="bg-gradient-to-br from-[#EBF5F0] via-white to-[#FBF6E8] border border-[#0A6938]/50 p-4 rounded-xl shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A6938]">Dana Takjil (Uang)</p>
+                                    <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#EBF5F0] text-[#074F29] font-bold border border-[#0A6938]/40">Dana Buka Puasa</span>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-extrabold mt-2 text-[#074F29]" x-text="formatRupiah(totalTakjilUang)"></h3>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-[#0A6938]/20 flex items-center justify-between text-[11px] text-[#074F29]">
+                                <span x-text="filterBulanTakjil ? 'Donatur Bulan Terpilih:' : 'Total Donatur / Transaksi Uang:'"></span>
+                                <strong class="text-[#9D7328]" x-text="countTakjilUang + ' Donatur'"></strong>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 2: Total Sumbangan Makanan & Minuman Takjil (Ringkasan Publik) -->
+                        <div class="bg-gradient-to-br from-[#EBF5F0] via-white to-[#FBF6E8] border border-[#0A6938]/50 p-4 rounded-xl shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#9D7328]">Sumbangan Makanan &amp; Minuman Takjil</p>
+                                    <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-nu-gold-ribbon-soft text-[#074F29] font-bold border border-[#C69B46] shrink-0">Konsumsi Buka</span>
+                                </div>
+                                <div class="flex items-baseline gap-2 mt-2">
+                                    <span class="text-xl md:text-2xl font-extrabold text-[#9D7328]" x-text="totalTakjilItemQty + ' Item / Porsi'"></span>
+                                    <span class="text-xs text-[#0A6938] font-medium" x-text="'dari ' + countTakjilBarang + ' sumbangan'"></span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-[#0A6938]/20 flex items-center justify-between text-[11px] text-[#074F29]">
+                                <span>Status Periode Tampilan:</span>
+                                <strong class="text-[#0A6938]" x-text="filterBulanTakjil ? formatBulanLabel(filterBulanTakjil) : 'Seluruh Periode Ramadhan'"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Khusus: Transparansi Rekapitulasi Megengan (Ringkas Publik) -->
                 <div class="pt-4 border-t border-[#C69B46]/50 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <h3 class="text-xs md:text-sm font-extrabold uppercase tracking-wider text-[#9D7328] flex items-center gap-2">
                             <i class="fa-solid fa-utensils text-[#0A6938]"></i> Transparansi Rekapitulasi Megengan
                         </h3>
-                        <span class="text-[11px] text-[#0A6938] font-semibold">Terpisah otomatis dari saldo ZIS utama</span>
+                        <span class="text-[11px] text-[#0A6938] font-semibold">Terpisah otomatis dari saldo ZIS &amp; Takjil</span>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -388,53 +448,44 @@
                             </div>
                         </div>
 
-                        <!-- Kartu 2: Total Sumbangan Makanan & Minuman Megengan -->
-                        <div class="bg-gradient-to-br from-[#EBF5F0] via-white to-[#FBF6E8] border border-[#C69B46] p-4 rounded-xl shadow-sm space-y-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A6938]">Sumbangan Makanan & Minuman</p>
-                                    <div class="flex items-baseline gap-2 mt-1">
-                                        <span class="text-xl md:text-2xl font-extrabold text-[#9D7328]" x-text="totalMegenganItemQty + ' Item / Porsi'"></span>
-                                        <span class="text-xs text-[#0A6938] font-medium" x-text="'dari ' + countMegenganBarang + ' sumbangan'"></span>
-                                    </div>
+                        <!-- Kartu 2: Total Sumbangan Makanan & Minuman Megengan (Ringkasan Publik) -->
+                        <div class="bg-gradient-to-br from-[#EBF5F0] via-white to-[#FBF6E8] border border-[#C69B46] p-4 rounded-xl shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#0A6938]">Sumbangan Makanan &amp; Minuman</p>
+                                    <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#EBF5F0] text-[#074F29] font-bold border border-[#0A6938]/40 shrink-0">Natura / Konsumsi</span>
                                 </div>
-                                <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#EBF5F0] text-[#074F29] font-bold border border-[#0A6938]/40 shrink-0">Natura / Konsumsi</span>
+                                <div class="flex items-baseline gap-2 mt-2">
+                                    <span class="text-xl md:text-2xl font-extrabold text-[#9D7328]" x-text="totalMegenganItemQty + ' Item / Porsi'"></span>
+                                    <span class="text-xs text-[#0A6938] font-medium" x-text="'dari ' + countMegenganBarang + ' sumbangan'"></span>
+                                </div>
                             </div>
-
-                            <!-- Daftar Ringkas Item Sumbangan -->
-                            <div class="bg-white/95 border border-[#0A6938]/25 rounded-lg p-2.5 space-y-1.5 max-h-32 overflow-y-auto">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-[#074F29]">Ringkasan Item Masuk:</div>
-                                <template x-if="megenganItemSummaryList.length === 0">
-                                    <p class="text-[11px] text-[#0A6938]/70 italic">Belum ada sumbangan makanan/minuman tercatat.</p>
-                                </template>
-                                <template x-for="(mItem, idx) in megenganItemSummaryList" :key="idx">
-                                    <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-[#0A6938]/15 last:border-b-0">
-                                        <div class="flex items-center gap-1.5 min-w-0">
-                                            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 border"
-                                                :class="mItem.bentuk === 'Minuman' ? 'bg-[#EBF5F0] text-[#074F29] border-[#0A6938]/40' : 'bg-[#FBF6E8] text-[#9D7328] border-[#C69B46]'"
-                                                x-text="mItem.bentuk"></span>
-                                            <span class="text-[#074F29] font-medium truncate" x-text="mItem.label"></span>
-                                        </div>
-                                        <span class="text-[#9D7328] font-semibold text-[10px] shrink-0" x-text="mItem.donatur"></span>
-                                    </div>
-                                </template>
+                            <div class="mt-3 pt-2.5 border-t border-[#C69B46]/40 flex items-center justify-between text-[11px] text-[#074F29]">
+                                <span>Keterangan Distribusi:</span>
+                                <strong class="text-[#0A6938]">Konsumsi Jamaah &amp; Berkat Megengan</strong>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Rekap Per Petugas Amil -->
+                <!-- Rekap Per Petugas Panitia -->
                 <div class="pt-4 border-t border-[#C69B46]/50">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#074F29] mb-3"><i class="fa-solid fa-users text-[#9D7328]"></i> Rekap Perolehan Per Petugas Amil</h3>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#074F29] mb-3"><i class="fa-solid fa-users text-[#9D7328]"></i> Rekap Perolehan Per Petugas Panitia</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         <template x-for="stat in petugasStats" :key="stat.nama">
                             <div class="bg-white border border-[#0A6938]/30 hover:border-[#C69B46] transition p-3 rounded-xl flex justify-between items-center gap-2 shadow-sm">
                                 <div class="min-w-0">
                                     <div class="text-xs font-bold text-[#074F29] truncate" x-text="stat.nama"></div>
                                     <div class="text-[10px] text-[#0A6938]" x-text="stat.count + ' Transaksi tercatat'"></div>
-                                    <div x-show="stat.totalMegenganItem > 0" class="mt-1 inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md bg-[#FBF6E8] text-[#9D7328] font-bold border border-[#C69B46]">
-                                        <i class="fa-solid fa-bowl-food"></i>
-                                        <span x-text="'+ ' + stat.totalMegenganItem + ' Item Megengan'"></span>
+                                    <div class="flex flex-wrap gap-1 mt-1">
+                                        <span x-show="stat.totalTakjilItem > 0" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md bg-[#EBF5F0] text-[#074F29] font-bold border border-[#0A6938]/40">
+                                            <i class="fa-solid fa-mug-hot"></i>
+                                            <span x-text="'+ ' + stat.totalTakjilItem + ' Item Takjil'"></span>
+                                        </span>
+                                        <span x-show="stat.totalMegenganItem > 0" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md bg-[#FBF6E8] text-[#9D7328] font-bold border border-[#C69B46]">
+                                            <i class="fa-solid fa-bowl-food"></i>
+                                            <span x-text="'+ ' + stat.totalMegenganItem + ' Item Megengan'"></span>
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="text-right shrink-0">
@@ -449,52 +500,80 @@
                 <div class="flex flex-wrap items-center gap-3 pt-2 text-xs">
                     <span class="text-[#074F29] font-bold"><i class="fa-solid fa-filter text-[#9D7328]"></i> Filter Petugas:</span>
                     <select x-model="filterPetugas" class="bg-white border border-[#0A6938]/40 rounded-lg px-3 py-1.5 text-xs text-[#074F29] font-semibold focus:outline-none focus:border-[#C69B46]">
-                        <option value="">Semua Petugas Amil</option>
-                        <template x-for="p in listPetugasAmil" :key="p">
-                            <option :value="p" x-text="p"></option>
-                        </template>
+                        <option value="">Semua Petugas Panitia</option>
+                        <optgroup label="Sie Zakat Fitrah &amp; Maal">
+                            <template x-for="p in siePetugas.zakat" :key="p">
+                                <option :value="p" x-text="p"></option>
+                            </template>
+                        </optgroup>
+                        <optgroup label="Sie Ta’jil">
+                            <template x-for="p in siePetugas.takjil" :key="p">
+                                <option :value="p" x-text="p"></option>
+                            </template>
+                        </optgroup>
+                        <optgroup label="Sie Megengan">
+                            <template x-for="p in siePetugas.megengan" :key="p">
+                                <option :value="p" x-text="p"></option>
+                            </template>
+                        </optgroup>
                     </select>
-                    <span class="text-[#0A6938] font-semibold" x-text="'Total Data Server: ' + filteredTransactions.length"></span>
+                    <span class="text-[#0A6938] font-semibold" x-text="'Total Data Ditampilkan: ' + filteredTransactions.length"></span>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 2: FORM INPUT MUZAKKI & MEGENGAN -->
+        <!-- TAB 2: FORM INPUT MUZAKKI, TAKJIL & MEGENGAN -->
         <section x-show="currentTab === 'form'" x-transition class="space-y-6 max-w-2xl mx-auto">
             <div class="bg-white border border-[#0A6938]/35 p-5 md:p-6 rounded-2xl shadow-lg space-y-5">
                 <div class="flex justify-between items-center border-b border-[#C69B46]/50 pb-3">
                     <h2 class="text-base md:text-lg font-extrabold flex items-center gap-2 text-[#074F29]">
                         <i class="fa-solid fa-user-plus text-[#9D7328]"></i>
-                        <span x-text="formMode === 'zakat' ? 'Form Penerimaan ZIS' : 'Form Sumbangan Acara Megengan'"></span>
+                        <span x-text="formMode === 'zakat' ? 'Form Penerimaan ZIS' : (formMode === 'takjil' ? 'Form Pelaporan Takjil' : 'Form Sumbangan Acara Megengan')"></span>
                     </h2>
                     <span class="text-xs text-[#074F29] font-bold bg-nu-gold-ribbon-soft border border-[#C69B46] px-2.5 py-1 rounded-lg">
                         <i class="fa-solid fa-shield-halved text-[#0A6938]"></i> Terverifikasi PIN
                     </span>
                 </div>
 
-                <!-- PEMILIH MODE INPUT: ZAKAT / ZIS vs ACARA MEGENGAN -->
-                <div class="bg-[#EBF5F0] p-1.5 rounded-2xl border border-[#0A6938]/35 grid grid-cols-2 gap-1.5">
+                <!-- PEMILIH MODE INPUT: 3 PILIHAN SEJAJAR (ZIS / TAKJIL / MEGENGAN) -->
+                <div class="bg-[#EBF5F0] p-1.5 rounded-2xl border border-[#0A6938]/35 grid grid-cols-3 gap-1.5">
                     <button type="button" @click="switchFormMode('zakat')"
                         :class="formMode === 'zakat' ? 'bg-gradient-to-r from-[#074F29] to-[#0A6938] text-white font-bold shadow-md border border-[#074F29]' : 'text-[#074F29] hover:bg-white/80 font-semibold border border-transparent'"
-                        class="py-3 px-3 rounded-xl text-xs md:text-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-hand-holding-heart" :class="formMode === 'zakat' ? 'text-[#F4DF95]' : 'text-[#0A6938]'"></i> Zakat / ZIS
+                        class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs md:text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-hand-holding-heart" :class="formMode === 'zakat' ? 'text-[#F4DF95]' : 'text-[#0A6938]'"></i>
+                        <span>Zakat / ZIS</span>
+                    </button>
+                    <button type="button" @click="switchFormMode('takjil')"
+                        :class="formMode === 'takjil' ? 'bg-nu-header text-white font-bold shadow-md border border-[#C69B46]' : 'text-[#074F29] hover:bg-white/80 font-semibold border border-transparent'"
+                        class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs md:text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-mug-hot" :class="formMode === 'takjil' ? 'text-[#F4DF95]' : 'text-[#9D7328]'"></i>
+                        <span>Takjil</span>
                     </button>
                     <button type="button" @click="switchFormMode('megengan')"
                         :class="formMode === 'megengan' ? 'bg-nu-gold-ribbon text-[#074F29] font-extrabold shadow-md border border-[#9D7328]' : 'text-[#074F29] hover:bg-white/80 font-semibold border border-transparent'"
-                        class="py-3 px-3 rounded-xl text-xs md:text-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-utensils text-[#9D7328]"></i> Acara Megengan
+                        class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs md:text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-utensils text-[#9D7328]"></i>
+                        <span>Megengan</span>
                     </button>
                 </div>
                 
                 <form @submit.prevent="submitTransaction" class="space-y-4">
-                    <!-- Field Umum 1: Petugas Amil -->
+                    <!-- Field Umum 1: Petugas Panitia (Otomatis Dikelompokkan per Sie) -->
                     <div>
-                        <label class="block text-xs font-bold text-[#074F29] mb-1">Nama Petugas Amil (Pilih dari Daftar)</label>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-xs font-bold text-[#074F29]">Nama Petugas Penerima (Sesuai Bidang / Sie)</label>
+                            <span class="text-[10px] font-bold text-[#9D7328]"
+                                x-text="formMode === 'zakat' ? 'Prioritas: Sie Zakat Fitrah & Maal' : (formMode === 'takjil' ? 'Prioritas: Sie Ta’jil' : 'Prioritas: Sie Megengan')"></span>
+                        </div>
                         <select x-model="form.petugas" required 
                             class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
-                            <option value="">-- Pilih Petugas Amil --</option>
-                            <template x-for="p in listPetugasAmil" :key="p">
-                                <option :value="p" x-text="p"></option>
+                            <option value="">-- Pilih Petugas Penerima --</option>
+                            <template x-for="group in groupedPetugasForForm" :key="group.label">
+                                <optgroup :label="group.label">
+                                    <template x-for="p in group.members" :key="p">
+                                        <option :value="p" x-text="p"></option>
+                                    </template>
+                                </optgroup>
                             </template>
                         </select>
                     </div>
@@ -508,7 +587,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-[#074F29] mb-1" x-text="formMode === 'zakat' ? 'Nama Muzakki' : 'Nama Donatur / Penyumbang'"></label>
-                            <input type="text" x-model="form.nama" required :placeholder="formMode === 'zakat' ? 'Bapak Ahmad' : 'Ibu Siti / Warga RT 02'" 
+                            <input type="text" x-model="form.nama" required :placeholder="formMode === 'zakat' ? 'Bapak Ahmad' : (formMode === 'takjil' ? 'Ibu Siti / Warga RT 03' : 'Bapak Budi / Warga RT 02')" 
                                 class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
                         </div>
                         <div>
@@ -594,7 +673,106 @@
                     </template>
 
                     <!-- ========================================================= -->
-                    <!-- BAGIAN KHUSUS MODE 2: ACARA MEGENGAN                      -->
+                    <!-- BAGIAN KHUSUS MODE 2: PELAPORAN TAKJIL                    -->
+                    <!-- ========================================================= -->
+                    <template x-if="formMode === 'takjil'">
+                        <div class="space-y-4 bg-gradient-to-br from-[#EBF5F0] via-white to-[#FBF6E8] border border-[#0A6938]/50 p-4 rounded-2xl">
+                            <div>
+                                <label class="block text-xs font-extrabold text-[#074F29] mb-2">Pilih Jenis Sumbangan Takjil</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" @click="takjilType = 'uang'"
+                                        :class="takjilType === 'uang' ? 'bg-gradient-to-r from-[#074F29] to-[#0A6938] text-white border-[#074F29] font-bold shadow-sm' : 'bg-white text-[#074F29] border-[#0A6938]/40 hover:border-[#C69B46]'"
+                                        class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-money-bill-wave" :class="takjilType === 'uang' ? 'text-[#F4DF95]' : 'text-[#0A6938]'"></i> Dana Takjil (Uang)
+                                    </button>
+                                    <button type="button" @click="takjilType = 'barang'"
+                                        :class="takjilType === 'barang' ? 'bg-nu-gold-ribbon text-[#074F29] border-[#9D7328] font-extrabold shadow-sm' : 'bg-white text-[#074F29] border-[#0A6938]/40 hover:border-[#C69B46]'"
+                                        class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-mug-hot text-[#9D7328]"></i> Makanan / Minuman
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Sub-form Takjil A: Uang -->
+                            <template x-if="takjilType === 'uang'">
+                                <div class="space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-[#074F29] mb-1">Metode Pembayaran</label>
+                                            <select x-model="takjilForm.metodeBayar"
+                                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                                <option value="Tunai">Tunai</option>
+                                                <option value="Transfer Bank">Transfer Bank</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-[#074F29] mb-1">Nominal Dana Takjil (Rp)</label>
+                                            <input type="number" x-model="takjilForm.nominal" required min="1" placeholder="Contoh: 200000"
+                                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-[#074F29] mb-1">Keterangan (Opsional)</label>
+                                        <textarea x-model="takjilForm.keterangan" rows="2" placeholder="Misal: Dana takjil buka puasa Ramadhan hari ke-7"
+                                            class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45"></textarea>
+                                        <span class="text-[10px] text-[#0A6938] font-semibold mt-1 block">*Otomatis tercatat dengan awalan "[Takjil]" di database</span>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <!-- Sub-form Takjil B: Makanan / Minuman -->
+                            <template x-if="takjilType === 'barang'">
+                                <div class="space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-[#074F29] mb-1">Kategori Bentuk</label>
+                                            <select x-model="takjilForm.bentukBarang"
+                                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                                <option value="Makanan">Makanan</option>
+                                                <option value="Minuman">Minuman</option>
+                                            </select>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs font-bold text-[#074F29] mb-1">Nama Item Takjil</label>
+                                            <input type="text" x-model="takjilForm.namaItem" required placeholder="Contoh: Kolak Pisang / Kurma & Air Mineral"
+                                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-[#074F29] mb-1">Jumlah / Qty</label>
+                                            <input type="number" x-model="takjilForm.qty" required min="1" placeholder="50"
+                                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-[#074F29] mb-1">Satuan</label>
+                                            <select x-model="takjilForm.satuan"
+                                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                                <option value="porsi">porsi</option>
+                                                <option value="kotak">kotak</option>
+                                                <option value="cup">cup</option>
+                                                <option value="dus">dus</option>
+                                                <option value="paket">paket</option>
+                                                <option value="botol">botol</option>
+                                                <option value="bungkus">bungkus</option>
+                                                <option value="nampan">nampan</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-[#074F29] mb-1">Catatan Tambahan (Opsional)</label>
+                                        <input type="text" x-model="takjilForm.catatanBarang" placeholder="Misal: Takjil hari ke-10 Ramadhan / Jamaah putra & putri"
+                                            class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- ========================================================= -->
+                    <!-- BAGIAN KHUSUS MODE 3: ACARA MEGENGAN                      -->
                     <!-- ========================================================= -->
                     <template x-if="formMode === 'megengan'">
                         <div class="space-y-4 bg-gradient-to-br from-[#FBF6E8] via-white to-[#EBF5F0] border border-[#C69B46] p-4 rounded-2xl">
@@ -692,9 +870,12 @@
                     </template>
 
                     <button type="submit" :disabled="loading" 
-                        :class="formMode === 'zakat' ? 'bg-nu-header hover:brightness-110 text-white border-[#074F29]' : 'bg-nu-gold-ribbon hover:brightness-105 text-[#074F29] border-[#9D7328]'"
+                        :class="formMode === 'zakat' ? 'bg-nu-header hover:brightness-110 text-white border-[#074F29]' : (formMode === 'takjil' ? 'bg-gradient-to-r from-[#074F29] to-[#0A6938] hover:brightness-110 text-white border-[#C69B46]' : 'bg-nu-gold-ribbon hover:brightness-105 text-[#074F29] border-[#9D7328]')"
                         class="w-full font-extrabold py-3 rounded-xl text-sm transition shadow-md border flex items-center justify-center gap-2">
-                        <span x-show="!loading"><i class="fa-solid fa-paper-plane"></i> <span x-text="formMode === 'zakat' ? 'Simpan ZIS & Kirim ke Server' : 'Simpan Sumbangan Megengan'"></span></span>
+                        <span x-show="!loading">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span x-text="formMode === 'zakat' ? 'Simpan ZIS & Kirim ke Server' : (formMode === 'takjil' ? 'Simpan Laporan Takjil' : 'Simpan Sumbangan Megengan')"></span>
+                        </span>
                         <span x-show="loading"><i class="fa-solid fa-spinner animate-spin"></i> Menyimpan...</span>
                     </button>
                 </form>
@@ -724,20 +905,20 @@
                             <tr class="bg-gradient-to-r from-[#EBF5F0] via-[#F7FBF9] to-[#FBF6E8] border-b-2 border-[#C69B46] text-[11px] text-[#074F29] font-extrabold uppercase">
                                 <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Timestamp</th>
                                 <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Tanggal Transaksi</th>
-                                <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Muzakki / Donatur & Telp</th>
-                                <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Petugas Amil</th>
+                                <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Muzakki / Donatur &amp; Telp</th>
+                                <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Petugas Penerima</th>
                                 <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Jenis Dana</th>
-                                <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Metode & Bentuk</th>
+                                <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Metode &amp; Bentuk</th>
                                 <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Jiwa / Qty</th>
                                 <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Nominal / Berat</th>
                                 <th class="py-2.5 px-2.5 border-r border-[#0A6938]/30">Keterangan</th>
-                                <th class="py-2.5 px-2.5 text-center">Aksi (WA & PDF)</th>
+                                <th class="py-2.5 px-2.5 text-center">Aksi (WA &amp; PDF)</th>
                             </tr>
                             <!-- Baris Input Filter Langsung di Bawah Header -->
                             <tr class="border-b border-[#0A6938]/30 bg-[#F3F8F5]">
                                 <th class="py-2 px-2 text-[10px] text-[#0A6938]/60 border-r border-[#0A6938]/25">-</th>
                                 <th class="py-2 px-2 border-r border-[#0A6938]/25">
-                                    <input type="text" x-model="colFilter.tanggal" placeholder="Cari tgl..." class="w-full bg-white border border-[#0A6938]/35 rounded-lg px-2 py-1 text-[11px] text-[#074F29] placeholder-[#0A6938]/45 focus:outline-none focus:border-[#C69B46]">
+                                    <input type="text" x-model="colFilter.tanggal" placeholder="yyyy-mm-dd" class="w-full bg-white border border-[#0A6938]/35 rounded-lg px-2 py-1 text-[11px] text-[#074F29] placeholder-[#0A6938]/45 focus:outline-none focus:border-[#C69B46]">
                                 </th>
                                 <th class="py-2 px-2 border-r border-[#0A6938]/25">
                                     <input type="text" x-model="colFilter.nama" placeholder="Cari nama..." class="w-full bg-white border border-[#0A6938]/35 rounded-lg px-2 py-1 text-[11px] text-[#074F29] placeholder-[#0A6938]/45 focus:outline-none focus:border-[#C69B46]">
@@ -745,9 +926,21 @@
                                 <th class="py-2 px-2 border-r border-[#0A6938]/25">
                                     <select x-model="colFilter.petugas" class="w-full bg-white border border-[#0A6938]/35 rounded-lg px-2 py-1 text-[11px] text-[#074F29] focus:outline-none focus:border-[#C69B46]">
                                         <option value="">Semua Petugas</option>
-                                        <template x-for="p in listPetugasAmil" :key="p">
-                                            <option :value="p" x-text="p"></option>
-                                        </template>
+                                        <optgroup label="Sie Zakat Fitrah &amp; Maal">
+                                            <template x-for="p in siePetugas.zakat" :key="p">
+                                                <option :value="p" x-text="p"></option>
+                                            </template>
+                                        </optgroup>
+                                        <optgroup label="Sie Ta’jil">
+                                            <template x-for="p in siePetugas.takjil" :key="p">
+                                                <option :value="p" x-text="p"></option>
+                                            </template>
+                                        </optgroup>
+                                        <optgroup label="Sie Megengan">
+                                            <template x-for="p in siePetugas.megengan" :key="p">
+                                                <option :value="p" x-text="p"></option>
+                                            </template>
+                                        </optgroup>
                                     </select>
                                 </th>
                                 <th class="py-2 px-2 border-r border-[#0A6938]/25">
@@ -757,6 +950,8 @@
                                         <option value="Zakat Mal">Zakat Mal</option>
                                         <option value="Infak / Sedekah">Infak / Sedekah</option>
                                         <option value="Fidyah">Fidyah</option>
+                                        <option value="Takjil - Uang">Takjil - Uang</option>
+                                        <option value="Takjil - Makanan/Minuman">Takjil - Makanan/Minuman</option>
                                         <option value="Megengan - Uang">Megengan - Uang</option>
                                         <option value="Megengan - Makanan/Minuman">Megengan - Makanan/Minuman</option>
                                     </select>
@@ -782,7 +977,7 @@
                                     <td class="py-3 px-2.5 text-xs font-semibold text-[#0A6938] border-r border-[#0A6938]/20" x-text="item.petugas"></td>
                                     <td class="py-3 px-2.5 text-xs font-medium border-r border-[#0A6938]/20">
                                         <span class="px-2 py-0.5 rounded-md text-[11px] font-bold"
-                                            :class="item.jenis && item.jenis.startsWith('Megengan') ? 'bg-[#FBF6E8] text-[#9D7328] border border-[#C69B46]' : 'text-[#074F29]'"
+                                            :class="item.jenis && item.jenis.startsWith('Megengan') ? 'bg-[#FBF6E8] text-[#9D7328] border border-[#C69B46]' : (item.jenis && item.jenis.startsWith('Takjil') ? 'bg-[#EBF5F0] text-[#074F29] border border-[#0A6938]/40' : 'text-[#074F29]')"
                                             x-text="item.jenis"></span>
                                     </td>
                                     <td class="py-3 px-2.5 text-xs text-[#074F29] border-r border-[#0A6938]/20">
@@ -790,18 +985,18 @@
                                         <span class="text-[10px] font-bold text-[#9D7328]" x-text="'(' + item.bentuk + ')'"></span>
                                     </td>
                                     <td class="py-3 px-2.5 text-xs text-center border-r border-[#0A6938]/20">
-                                        <template x-if="item.jenis === 'Megengan - Makanan/Minuman'">
+                                        <template x-if="item.jenis === 'Megengan - Makanan/Minuman' || item.jenis === 'Takjil - Makanan/Minuman'">
                                             <span class="px-2 py-0.5 rounded-md bg-[#EBF5F0] text-[#074F29] border border-[#0A6938]/40 font-bold text-[11px]" x-text="item.jumlahJiwa + ' Item/Qty'"></span>
                                         </template>
-                                        <template x-if="item.jenis !== 'Megengan - Makanan/Minuman'">
+                                        <template x-if="item.jenis !== 'Megengan - Makanan/Minuman' && item.jenis !== 'Takjil - Makanan/Minuman'">
                                             <span class="font-medium text-[#074F29]" x-text="item.jumlahJiwa"></span>
                                         </template>
                                     </td>
                                     <td class="py-3 px-2.5 font-extrabold text-[#074F29] border-r border-[#0A6938]/20">
-                                        <template x-if="item.jenis === 'Megengan - Makanan/Minuman'">
+                                        <template x-if="item.jenis === 'Megengan - Makanan/Minuman' || item.jenis === 'Takjil - Makanan/Minuman'">
                                             <span class="text-xs font-bold text-[#9D7328]" x-text="Number(item.nominal) > 0 ? formatRupiah(item.nominal) : 'Sumbangan Barang'"></span>
                                         </template>
-                                        <template x-if="item.jenis !== 'Megengan - Makanan/Minuman'">
+                                        <template x-if="item.jenis !== 'Megengan - Makanan/Minuman' && item.jenis !== 'Takjil - Makanan/Minuman'">
                                             <span x-text="item.jenis === 'Zakat Fitrah' && item.bentuk === 'Beras' ? item.nominal + ' Kg' : formatRupiah(item.nominal)"></span>
                                         </template>
                                     </td>
@@ -923,7 +1118,7 @@
 
     <!-- Footer Desktop -->
     <footer class="border-t border-[#C69B46]/50 text-center py-4 text-xs text-[#0A6938] mt-12 space-y-1">
-        <p>Panitia Hari Besar Islam &bull; Yayasan Masjid Istiqbal Surabaya &bull; Data tersimpan real-time di Google Sheets</p>
+        <p>Panitia Bulan Suci Ramadhan 1448H / 2027M &bull; Yayasan Masjid Istiqbal Surabaya &bull; Data tersimpan real-time di Google Sheets</p>
         <p class="text-[#9D7328] font-extrabold">Created by Novi Riyanto</p>
     </footer>
 
@@ -966,6 +1161,7 @@
                 currentTab: 'summary',
                 transactions: [],
                 filterPetugas: '',
+                filterBulanTakjil: '',
                 loading: false,
                 loadingData: false,
                 showForm: false,
@@ -987,9 +1183,10 @@
                     message: ''
                 },
 
-                // Mode Form: 'zakat' atau 'megengan'
+                // Mode Form: 'zakat', 'megengan', atau 'takjil'
                 formMode: 'zakat',
                 megenganType: 'uang', // 'uang' atau 'barang'
+                takjilType: 'uang',   // 'uang' atau 'barang'
 
                 // State Filter Kolom Tabel
                 colFilter: {
@@ -1000,14 +1197,47 @@
                     keterangan: ''
                 },
 
-                listPetugasAmil: [
-                    "Ust. Ahmad",
-                    "Pak Budi",
-                    "Ust. Farhan",
-                    "Pak Nurdin",
-                    "Mas Roni",
-                    "Ustadzah Aminah"
-                ],
+                siePetugas: {
+                    zakat: [
+                        "Sdr. Angga Kresna Pranata, S.Kep. (Koordinator)",
+                        "Sdr. M. Zacki Caesar Alvaro",
+                        "Ibu-ibu LDS dan Remas"
+                    ],
+                    takjil: [
+                        "Bu Retno Sukartini (Koordinator)",
+                        "Bu Watik",
+                        "Bu Fonny Jumiarni",
+                        "Bu Fathonah",
+                        "Sdri. Olivia Qurrota A'yun",
+                        "Sdri. Devita Putri Liandini",
+                        "Sdri. Fairus",
+                        "Sdri. Syifa Safitri",
+                        "Sdr. Fadhil Muhammad Yusuf",
+                        "Sdr. Rizky Akbar Darmawan"
+                    ],
+                    megengan: [
+                        "Bp. M. Yunus (Koordinator)",
+                        "Bp. Wira Ari Yudantoro, S.T.",
+                        "Panitia Bersama (Megengan)"
+                    ]
+                },
+
+                get listPetugasAmil() {
+                    return [
+                        ...this.siePetugas.zakat,
+                        ...this.siePetugas.takjil,
+                        ...this.siePetugas.megengan
+                    ];
+                },
+
+                get groupedPetugasForForm() {
+                    const groups = [
+                        { key: 'zakat', label: 'Sie Zakat Fitrah & Maal', members: this.siePetugas.zakat },
+                        { key: 'takjil', label: 'Sie Ta’jil', members: this.siePetugas.takjil },
+                        { key: 'megengan', label: 'Sie Megengan', members: this.siePetugas.megengan }
+                    ];
+                    return groups.sort((a, b) => (a.key === this.formMode ? -1 : b.key === this.formMode ? 1 : 0));
+                },
 
                 tarifFitrahUang: 50000,
                 tarifFitrahBeras: 3,
@@ -1024,6 +1254,18 @@
                     jumlahJiwa: 1,
                     nominal: 50000,
                     keterangan: ''
+                },
+
+                // Form Khusus Takjil
+                takjilForm: {
+                    metodeBayar: 'Tunai',
+                    nominal: '',
+                    keterangan: '',
+                    bentukBarang: 'Makanan',
+                    namaItem: '',
+                    qty: 1,
+                    satuan: 'porsi',
+                    catatanBarang: ''
                 },
 
                 // Form Khusus Megengan
@@ -1060,16 +1302,15 @@
                             return;
                         }
 
-                        // Kenaikan persen bertahap & natural (2% - 6% per langkah)
                         const step = Math.floor(Math.random() * 5) + 2;
                         this.bootProgress = Math.min(100, this.bootProgress + step);
 
                         if (this.bootProgress < 25) {
-                            this.bootStatusText = 'Menyambut hilal & nuansa PHBI Ramadhan...';
+                            this.bootStatusText = 'Menyambut hilal & nuansa Ramadhan 1448H...';
                         } else if (this.bootProgress < 50) {
                             this.bootStatusText = 'Menyiapkan meja berkah & data Megengan...';
                         } else if (this.bootProgress < 75) {
-                            this.bootStatusText = 'Menyusun hidangan takjil & jadwal sholat...';
+                            this.bootStatusText = 'Menyusun laporan takjil & jadwal sholat...';
                         } else if (this.bootProgress < 95) {
                             this.bootStatusText = 'Menghubungkan rekap ZIS Masjid Istiqbal...';
                         } else if (this.bootProgress < 100) {
@@ -1230,6 +1471,8 @@
                         let result = await response.json();
                         if (Array.isArray(result)) {
                             this.transactions = result;
+                        } else {
+                            this.transactions = [];
                         }
                     } catch (error) {
                         console.error("Gagal memuat data dari server:", error);
@@ -1292,6 +1535,47 @@
                             nominal: Number(this.form.nominal),
                             keterangan: this.form.keterangan || '-'
                         };
+                    } else if (this.formMode === 'takjil') {
+                        if (this.takjilType === 'uang') {
+                            let ketRaw = (this.takjilForm.keterangan || '').trim();
+                            let ketFinal = ketRaw
+                                ? (/^\[takjil\]/i.test(ketRaw) ? ketRaw : `[Takjil] ${ketRaw}`)
+                                : '[Takjil] Sumbangan Dana Takjil Buka Puasa';
+
+                            payload = {
+                                timestamp: timestampWIB,
+                                tanggalTransaksi: this.form.tanggalTransaksi,
+                                nama: this.form.nama,
+                                phone: this.form.phone || '-',
+                                petugas: this.form.petugas,
+                                jenis: 'Takjil - Uang',
+                                metodeBayar: this.takjilForm.metodeBayar,
+                                bentuk: 'Uang Tunai',
+                                jumlahJiwa: '-',
+                                nominal: Number(this.takjilForm.nominal),
+                                keterangan: ketFinal
+                            };
+                        } else {
+                            let qtyVal = Number(this.takjilForm.qty) || 1;
+                            let itemName = (this.takjilForm.namaItem || '').trim();
+                            let satuanVal = (this.takjilForm.satuan || 'porsi').trim();
+                            let catatan = (this.takjilForm.catatanBarang || '').trim();
+                            let ketBarang = `[Takjil] ${itemName} - ${qtyVal} ${satuanVal}` + (catatan ? ` (${catatan})` : '');
+
+                            payload = {
+                                timestamp: timestampWIB,
+                                tanggalTransaksi: this.form.tanggalTransaksi,
+                                nama: this.form.nama,
+                                phone: this.form.phone || '-',
+                                petugas: this.form.petugas,
+                                jenis: 'Takjil - Makanan/Minuman',
+                                metodeBayar: 'Penyerahan Fisik',
+                                bentuk: this.takjilForm.bentukBarang,
+                                jumlahJiwa: qtyVal,
+                                nominal: 0,
+                                keterangan: ketBarang
+                            };
+                        }
                     } else {
                         // Mode Acara Megengan
                         if (this.megenganType === 'uang') {
@@ -1345,13 +1629,13 @@
                         });
 
                         this.playSuccessSound();
-                        this.showNotification(
-                            'Berhasil Disimpan',
-                            this.formMode === 'zakat'
-                                ? 'Data ZIS berhasil dikirim ke Google Sheets!'
-                                : 'Data sumbangan Megengan berhasil dikirim ke Google Sheets!',
-                            'success'
-                        );
+                        let successMsg = this.formMode === 'zakat'
+                            ? 'Data ZIS berhasil dikirim ke Google Sheets!'
+                            : (this.formMode === 'takjil'
+                                ? 'Data pelaporan takjil berhasil dikirim ke Google Sheets!'
+                                : 'Data sumbangan Megengan berhasil dikirim ke Google Sheets!');
+
+                        this.showNotification('Berhasil Disimpan', successMsg, 'success');
 
                         const currentPetugas = this.form.petugas;
                         this.form = {
@@ -1365,6 +1649,16 @@
                             jumlahJiwa: 1,
                             nominal: 50000,
                             keterangan: ''
+                        };
+                        this.takjilForm = {
+                            metodeBayar: 'Tunai',
+                            nominal: '',
+                            keterangan: '',
+                            bentukBarang: 'Makanan',
+                            namaItem: '',
+                            qty: 1,
+                            satuan: 'porsi',
+                            catatanBarang: ''
                         };
                         this.megenganForm = {
                             metodeBayar: 'Tunai',
@@ -1423,17 +1717,42 @@
 
                     const isMegenganUang = item.jenis === 'Megengan - Uang';
                     const isMegenganBarang = item.jenis === 'Megengan - Makanan/Minuman';
+                    const isTakjilUang = item.jenis === 'Takjil - Uang';
+                    const isTakjilBarang = item.jenis === 'Takjil - Makanan/Minuman';
 
                     let pesan = '';
 
-                    if (isMegenganUang || isMegenganBarang) {
+                    if (isTakjilUang || isTakjilBarang) {
+                        let detailTakjil = isTakjilBarang
+                            ? `*Jumlah / Qty:* *${item.jumlahJiwa} Item/Porsi* (${item.bentuk})\n*Rincian Item:* ${item.keterangan}\n`
+                            : `*Nominal Dana Takjil:* *${this.formatRupiah(item.nominal)}*\n*Keterangan:* ${item.keterangan}\n`;
+
+                        pesan = `*Bismillah, Jazakumullahu Khairan*\n\n` +
+                                `Telah diterima partisipasi/sumbangan Takjil Ramadhan melalui:\n\n` +
+                                `*PANITIA BULAN SUCI RAMADHAN 1448H / 2027M*\n` +
+                                `*YAYASAN MASJID ISTIQBAL SURABAYA*\n` +
+                                `Sekretariat : JL. Ngagel Rejo II / 27, Surabaya 60245\n` +
+                                `Email : yayasanmasjidistiqbal@gmail.com\n\n` +
+                                `---\n` +
+                                `*BUKTI PENERIMAAN SUMBANGAN TAKJIL*\n` +
+                                `---\n\n` +
+                                `*Waktu:* ${this.formatWIB(item.timestamp)}\n` +
+                                `*Donatur:* *${item.nama}*\n` +
+                                `*Kategori:* ${item.jenis}\n` +
+                                `*Penyerahan:* ${item.metodeBayar} (${item.bentuk})\n` +
+                                detailTakjil +
+                                `*Petugas Penerima:* ${item.petugas}\n\n` +
+                                `---\n` +
+                                `_"Barangsiapa memberi makan orang yang berpuasa, maka baginya pahala seperti orang yang berpuasa tersebut tanpa mengurangi pahala orang yang berpuasa itu sedikit pun." (HR. Tirmidzi)_\n\n` +
+                                `*Panitia Bulan Suci Ramadhan 1448H / 2027M - Yayasan Masjid Istiqbal Surabaya*`;
+                    } else if (isMegenganUang || isMegenganBarang) {
                         let detailSumbangan = isMegenganBarang
                             ? `*Jumlah / Qty:* *${item.jumlahJiwa} Item/Porsi* (${item.bentuk})\n*Rincian Item:* ${item.keterangan}\n`
                             : `*Nominal Sumbangan:* *${this.formatRupiah(item.nominal)}*\n*Keterangan:* ${item.keterangan}\n`;
 
                         pesan = `*Bismillah, Jazakumullahu Khairan*\n\n` +
                                 `Telah diterima partisipasi/sumbangan Acara Megengan melalui:\n\n` +
-                                `*PANITIA HARI BESAR ISLAM*\n` +
+                                `*PANITIA BULAN SUCI RAMADHAN 1448H / 2027M*\n` +
                                 `*YAYASAN MASJID ISTIQBAL SURABAYA*\n` +
                                 `Sekretariat : JL. Ngagel Rejo II / 27, Surabaya 60245\n` +
                                 `Email : yayasanmasjidistiqbal@gmail.com\n\n` +
@@ -1448,7 +1767,7 @@
                                 `*Petugas Penerima:* ${item.petugas}\n\n` +
                                 `---\n` +
                                 `_"Terima kasih atas kepedulian dan sedekah Bapak/Ibu untuk kelancaran acara Megengan & menyambut bulan suci Ramadhan. Semoga Allah membalas dengan keberkahan berlipat ganda. Aamiin."_\n\n` +
-                                `*Panitia Hari Besar Islam - Yayasan Masjid Istiqbal*`;
+                                `*Panitia Bulan Suci Ramadhan 1448H / 2027M - Yayasan Masjid Istiqbal Surabaya*`;
                     } else {
                         let nilaiBayar = item.jenis === 'Zakat Fitrah' && item.bentuk === 'Beras' 
                             ? item.nominal + ' Kg Beras' 
@@ -1461,7 +1780,7 @@
 
                         pesan = `*Bismillah, Terima Kasih*\n\n` +
                                 `Telah diterima setoran ZIS melalui layanan resmi:\n\n` +
-                                `*PANITIA HARI BESAR ISLAM*\n` +
+                                `*PANITIA BULAN SUCI RAMADHAN 1448H / 2027M*\n` +
                                 `*YAYASAN MASJID ISTIQBAL SURABAYA*\n` +
                                 `Sekretariat : JL. Ngagel Rejo II / 27, Surabaya 60245\n` +
                                 `Email : yayasanmasjidistiqbal@gmail.com\n\n` +
@@ -1478,7 +1797,7 @@
                                 `*Petugas Amil:* ${item.petugas}\n\n` +
                                 `---\n` +
                                 `_"Semoga harta dan jiwa Bapak/Ibu senantiasa diberkahi, dilipatgandakan pahalanya, dan mensucikan penghasilan kita. Aamiin."_\n\n` +
-                                `*Panitia Hari Besar Islam - Yayasan Masjid Istiqbal*`;
+                                `*Panitia Bulan Suci Ramadhan 1448H / 2027M - Yayasan Masjid Istiqbal Surabaya*`;
                     }
 
                     let waUrl = `https://api.whatsapp.com/send?phone=${phoneClean}&text=` + encodeURIComponent(pesan);
@@ -1497,21 +1816,27 @@
                     const isMegenganBarang = item.jenis === 'Megengan - Makanan/Minuman';
                     const isMegengan = isMegenganUang || isMegenganBarang;
 
-                    let judulKwitansi = isMegengan
-                        ? 'BUKTI PENERIMAAN SUMBANGAN ACARA MEGENGAN'
-                        : 'BUKTI PENERIMAAN ZIS (KWITANSI RESMI)';
+                    const isTakjilUang = item.jenis === 'Takjil - Uang';
+                    const isTakjilBarang = item.jenis === 'Takjil - Makanan/Minuman';
+                    const isTakjil = isTakjilUang || isTakjilBarang;
 
-                    let labelPenyetor = isMegengan ? 'Nama Donatur' : 'Nama Muzakki';
+                    let judulKwitansi = isTakjil
+                        ? 'BUKTI PENERIMAAN SUMBANGAN TAKJIL RAMADHAN'
+                        : (isMegengan
+                            ? 'BUKTI PENERIMAAN SUMBANGAN ACARA MEGENGAN'
+                            : 'BUKTI PENERIMAAN ZIS (KWITANSI RESMI)');
+
+                    let labelPenyetor = (isMegengan || isTakjil) ? 'Nama Donatur' : 'Nama Muzakki';
 
                     let barisDetail = '';
-                    if (isMegenganBarang) {
+                    if (isTakjilBarang || isMegenganBarang) {
                         barisDetail = `
                             <tr><th>Kategori Sumbangan</th><td><b>${item.jenis}</b></td></tr>
-                            <tr><th>Penyerahan & Bentuk</th><td>${item.metodeBayar} (${item.bentuk})</td></tr>
+                            <tr><th>Penyerahan &amp; Bentuk</th><td>${item.metodeBayar} (${item.bentuk})</td></tr>
                             <tr><th>Jumlah / Qty</th><td><b>${item.jumlahJiwa} Item / Porsi</b></td></tr>
-                            <tr><th>Rincian Item & Catatan</th><td><b>${item.keterangan}</b></td></tr>
+                            <tr><th>Rincian Item &amp; Catatan</th><td><b>${item.keterangan}</b></td></tr>
                         `;
-                    } else if (isMegenganUang) {
+                    } else if (isTakjilUang || isMegenganUang) {
                         barisDetail = `
                             <tr><th>Kategori Sumbangan</th><td><b>${item.jenis}</b></td></tr>
                             <tr><th>Metode Pembayaran</th><td>${item.metodeBayar} (${item.bentuk})</td></tr>
@@ -1536,7 +1861,7 @@
                     win.document.write(`
                         <html>
                         <head>
-                            <title>${isMegengan ? 'Bukti Sumbangan Megengan' : 'Kwitansi ZIS'} - Panitia Hari Besar Islam Yayasan Masjid Istiqbal</title>
+                            <title>${isTakjil ? 'Bukti Sumbangan Takjil' : (isMegengan ? 'Bukti Sumbangan Megengan' : 'Kwitansi ZIS')} - Panitia Bulan Suci Ramadhan 1448H / 2027M Yayasan Masjid Istiqbal Surabaya</title>
                             <style>
                                 body { font-family: Arial, sans-serif; padding: 20px; color: #074F29; }
                                 .kop { text-align: center; border-bottom: 3px double #C69B46; padding-bottom: 12px; margin-bottom: 20px; }
@@ -1548,7 +1873,7 @@
                         </head>
                         <body>
                             <div class="kop">
-                                <p style="margin: 0 0 3px 0; font-size: 12px; color: #9D7328; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase;">PANITIA HARI BESAR ISLAM</p>
+                                <p style="margin: 0 0 3px 0; font-size: 12px; color: #9D7328; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase;">PANITIA BULAN SUCI RAMADHAN 1448H / 2027M</p>
                                 <h2 style="margin: 0; font-size: 19px; color: #0A6938; text-transform: uppercase; font-weight: bold;">YAYASAN MASJID ISTIQBAL</h2>
                                 <h3 style="margin: 2px 0 6px 0; font-size: 14px; color: #9D7328; letter-spacing: 3px; font-weight: bold;">S U R A B A Y A</h3>
                                 <p style="margin: 2px 0; font-size: 11px; color: #074F29;">Sekretariat : JL. Ngagel Rejo II / 27, Surabaya 60245</p>
@@ -1565,7 +1890,7 @@
                             <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
                                 <div style="text-align: center;">
                                     <p>Surabaya, ${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})} WIB</p>
-                                    <p><b>Panitia Hari Besar Islam / Amil</b></p>
+                                    <p><b>Panitia Bulan Suci Ramadhan 1448H</b></p>
                                     <br><br><br>
                                     <p><b>( ${item.petugas} )</b></p>
                                 </div>
@@ -1584,13 +1909,16 @@
                     this.transactions.forEach(t => {
                         let p = t.petugas || 'Tidak Diketahui';
                         if (!stats[p]) {
-                            stats[p] = { nama: p, count: 0, totalUang: 0, totalBeras: 0, totalMegenganItem: 0 };
+                            stats[p] = { nama: p, count: 0, totalUang: 0, totalBeras: 0, totalMegenganItem: 0, totalTakjilItem: 0 };
                         }
                         stats[p].count += 1;
                         if (t.jenis === 'Zakat Fitrah' && t.bentuk === 'Beras') {
                             stats[p].totalBeras += Number(t.nominal) || 0;
                         } else if (t.jenis === 'Megengan - Makanan/Minuman') {
                             stats[p].totalMegenganItem += Number(t.jumlahJiwa) || 0;
+                            stats[p].totalUang += Number(t.nominal) || 0;
+                        } else if (t.jenis === 'Takjil - Makanan/Minuman') {
+                            stats[p].totalTakjilItem += Number(t.jumlahJiwa) || 0;
                             stats[p].totalUang += Number(t.nominal) || 0;
                         } else {
                             stats[p].totalUang += Number(t.nominal) || 0;
@@ -1635,6 +1963,85 @@
                         .reduce((sum, t) => sum + (Number(t.nominal) || 0), 0);
                 },
 
+                // Helper Ekstrak YYYY-MM dari tanggalTransaksi (mendukung ISO / yyyy-mm-dd / dd-mm-yyyy)
+                extractYearMonth(dateStr) {
+                    const ymd = this.normalizeYMD(dateStr);
+                    return /^\d{4}-\d{2}-\d{2}$/.test(ymd) ? ymd.slice(0, 7) : '';
+                },
+
+                normalizeYMD(dateStr) {
+                    if (!dateStr) return '';
+                    const clean = String(dateStr).trim();
+                    if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+                        return clean.slice(0, 10);
+                    }
+                    const dmy = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+                    if (dmy) {
+                        return `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
+                    }
+                    const parsed = new Date(clean);
+                    if (!Number.isNaN(parsed.getTime())) {
+                        const y = parsed.getFullYear();
+                        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+                        const d = String(parsed.getDate()).padStart(2, '0');
+                        return `${y}-${m}-${d}`;
+                    }
+                    return clean;
+                },
+
+                formatBulanLabel(ym) {
+                    if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || 'Semua Bulan';
+                    return ym;
+                },
+
+                // Daftar Bulan Unik yang Tersedia pada Data Takjil
+                get availableTakjilMonths() {
+                    const monthSet = new Set();
+                    this.filteredTransactions
+                        .filter(t => t.jenis === 'Takjil - Uang' || t.jenis === 'Takjil - Makanan/Minuman')
+                        .forEach(t => {
+                            const ym = this.extractYearMonth(t.tanggalTransaksi);
+                            if (ym) monthSet.add(ym);
+                        });
+                    return Array.from(monthSet)
+                        .sort()
+                        .map(ym => ({ value: ym, label: this.formatBulanLabel(ym) }));
+                },
+
+                // Computed Khusus Rekapitulasi Takjil (Filter per Bulan atau Semua Bulan)
+                get takjilFilteredList() {
+                    return this.filteredTransactions.filter(t => {
+                        const isTakjil = t.jenis === 'Takjil - Uang' || t.jenis === 'Takjil - Makanan/Minuman';
+                        if (!isTakjil) return false;
+                        if (!this.filterBulanTakjil) return true;
+                        return this.extractYearMonth(t.tanggalTransaksi) === this.filterBulanTakjil;
+                    });
+                },
+
+                get totalTakjilUang() {
+                    return this.takjilFilteredList
+                        .filter(t => t.jenis === 'Takjil - Uang')
+                        .reduce((sum, t) => sum + (Number(t.nominal) || 0), 0);
+                },
+
+                get countTakjilUang() {
+                    return this.takjilFilteredList
+                        .filter(t => t.jenis === 'Takjil - Uang')
+                        .length;
+                },
+
+                get countTakjilBarang() {
+                    return this.takjilFilteredList
+                        .filter(t => t.jenis === 'Takjil - Makanan/Minuman')
+                        .length;
+                },
+
+                get totalTakjilItemQty() {
+                    return this.takjilFilteredList
+                        .filter(t => t.jenis === 'Takjil - Makanan/Minuman')
+                        .reduce((sum, t) => sum + (Number(t.jumlahJiwa) || 0), 0);
+                },
+
                 // Computed Khusus Rekapitulasi Megengan
                 get totalMegenganUang() {
                     return this.filteredTransactions
@@ -1660,33 +2067,17 @@
                         .reduce((sum, t) => sum + (Number(t.jumlahJiwa) || 0), 0);
                 },
 
-                get megenganItemSummaryList() {
-                    return this.filteredTransactions
-                        .filter(t => t.jenis === 'Megengan - Makanan/Minuman')
-                        .map(t => ({
-                            bentuk: t.bentuk || 'Makanan',
-                            label: String(t.keterangan || '').replace(/^\[Megengan\]\s*/i, '') || `${t.jumlahJiwa} Item`,
-                            donatur: t.nama || '-'
-                        }));
-                },
-
                 formatTanggalDisplay(dateStr) {
                     if (!dateStr) return '-';
-                    let clean = String(dateStr).trim();
-                    if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
-                        let parts = clean.split('-');
-                        let y = parts[0], m = parseInt(parts[1], 10), d = parts[2];
-                        let monthsId = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-                        return `${d} ${monthsId[m] || ''} ${y}`;
-                    }
-                    return clean;
+                    return this.normalizeYMD(dateStr) || '-';
                 },
 
                 get filteredTransactions() {
                     return this.transactions.filter(t => {
                         const matchPetugasGlobal = !this.filterPetugas || t.petugas === this.filterPetugas;
 
-                        const matchTgl = !this.colFilter.tanggal || String(t.tanggalTransaksi || '').toLowerCase().includes(this.colFilter.tanggal.toLowerCase());
+                        const tglNormalized = this.normalizeYMD(t.tanggalTransaksi).toLowerCase();
+                        const matchTgl = !this.colFilter.tanggal || tglNormalized.includes(this.colFilter.tanggal.toLowerCase());
                         const matchNama = !this.colFilter.nama || String(t.nama || '').toLowerCase().includes(this.colFilter.nama.toLowerCase());
                         const matchPetugasCol = !this.colFilter.petugas || t.petugas === this.colFilter.petugas;
                         const matchJenis = !this.colFilter.jenis || t.jenis === this.colFilter.jenis;
@@ -1704,7 +2095,7 @@
 
                     let dataExcel = this.transactions.map(t => ({
                         "Timestamp": t.timestamp,
-                        "Tanggal Transaksi": t.tanggalTransaksi || '-',
+                        "Tanggal Transaksi": this.normalizeYMD(t.tanggalTransaksi) || '-',
                         "Nama Muzakki": t.nama,
                         "No Telepon": t.phone,
                         "Petugas Amil": t.petugas,
@@ -1718,9 +2109,9 @@
 
                     let worksheet = XLSX.utils.json_to_sheet(dataExcel);
                     let workbook = XLSX.utils.book_new();
-                    XLSX.utils.book_append_sheet(workbook, worksheet, "Rekap ZIS & Megengan");
+                    XLSX.utils.book_append_sheet(workbook, worksheet, "Rekap Ramadhan 1448H");
 
-                    XLSX.writeFile(workbook, "rekap_zis_megengan_yayasan_masjid_istiqbal.xlsx");
+                    XLSX.writeFile(workbook, "rekap_ramadhan_1448H_yayasan_masjid_istiqbal.xlsx");
                 }
             }
         }
