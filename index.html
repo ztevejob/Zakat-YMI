@@ -567,15 +567,15 @@
                 
                 <form @submit.prevent="submitTransaction" class="space-y-4">
                     <!-- Baris 1: Petugas Penerima & Tanggal Transaksi Bersebelahan -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="sm:col-span-2">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <label class="block text-xs font-bold text-[#074F29]">Nama Petugas Penerima</label>
-                                <span class="text-[10px] font-bold text-[#9D7328] truncate"
-                                    x-text="formMode === 'zakat' ? 'Prioritas: Sie Zakat & Maal' : (formMode === 'takjil' ? 'Prioritas: Sie Ta’jil' : 'Prioritas: Sie Megengan')"></span>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
+                        <div class="sm:col-span-8">
+                            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                                <label class="text-xs font-bold text-[#074F29]">Nama Petugas Penerima</label>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FBF6E8] border border-[#C69B46]/60 text-[#9D7328]"
+                                    x-text="formMode === 'zakat' ? 'Sie Zakat & Maal' : (formMode === 'takjil' ? 'Sie Ta’jil' : 'Sie Megengan')"></span>
                             </div>
                             <select x-model="form.petugas" required 
-                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                class="w-full h-[42px] bg-white border border-[#0A6938]/40 rounded-xl px-3 text-xs sm:text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
                                 <option value="">-- Pilih Petugas Penerima --</option>
                                 <template x-for="group in groupedPetugasForForm" :key="group.label">
                                     <optgroup :label="group.label">
@@ -586,24 +586,24 @@
                                 </template>
                             </select>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold text-[#074F29] mb-1">Tanggal Transaksi</label>
+                        <div class="sm:col-span-4">
+                            <label class="block text-xs font-bold text-[#074F29] mb-1.5">Tanggal Transaksi</label>
                             <input type="date" x-model="form.tanggalTransaksi" required 
-                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                class="w-full h-[42px] bg-white border border-[#0A6938]/40 rounded-xl px-3 text-xs sm:text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
                         </div>
                     </div>
 
                     <!-- Baris 2: Nama Muzakki/Donatur & No. Telepon / WA -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-[#074F29] mb-1" x-text="formMode === 'zakat' ? 'Nama Muzakki' : 'Nama Donatur / Penyumbang'"></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                        <div class="sm:col-span-7">
+                            <label class="block text-xs font-bold text-[#074F29] mb-1.5" x-text="formMode === 'zakat' ? 'Nama Muzakki' : 'Nama Donatur / Penyumbang'"></label>
                             <input type="text" x-model="form.nama" required :placeholder="formMode === 'zakat' ? 'Bapak Ahmad' : (formMode === 'takjil' ? 'Ibu Siti / Warga RT 03' : 'Bapak Budi / Warga RT 02')" 
-                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
+                                class="w-full h-[42px] bg-white border border-[#0A6938]/40 rounded-xl px-3 text-xs sm:text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold text-[#074F29] mb-1">No. Telepon / WA</label>
-                            <input type="text" x-model="form.phone" placeholder="0812xxxx" 
-                                class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
+                        <div class="sm:col-span-5">
+                            <label class="block text-xs font-bold text-[#074F29] mb-1.5">No. Telepon / WA</label>
+                            <input type="tel" x-model="form.phone" placeholder="0812xxxx" 
+                                class="w-full h-[42px] bg-white border border-[#0A6938]/40 rounded-xl px-3 text-xs sm:text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29] placeholder-[#0A6938]/45">
                         </div>
                     </div>
 
@@ -612,11 +612,11 @@
                     <!-- ========================================================= -->
                     <template x-if="formMode === 'zakat'">
                         <div class="space-y-4">
-                            <div class="grid grid-cols-2 gap-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                 <div>
-                                    <label class="block text-xs font-bold text-[#074F29] mb-1">Jenis Dana</label>
+                                    <label class="block text-xs font-bold text-[#074F29] mb-1.5">Jenis Dana</label>
                                     <select x-model="form.jenis" @change="handleJenisChange" 
-                                        class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                        class="w-full h-[42px] bg-white border border-[#0A6938]/40 rounded-xl px-3 text-xs sm:text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
                                         <option value="Zakat Fitrah">Zakat Fitrah</option>
                                         <option value="Zakat Mal">Zakat Mal</option>
                                         <option value="Infak / Sedekah">Infak / Sedekah</option>
@@ -624,17 +624,17 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-[#074F29] mb-1" x-text="form.jenis === 'Zakat Fitrah' && form.bentuk === 'Beras' ? 'Jenis Penyerahan' : 'Metode Pembayaran'"></label>
+                                    <label class="block text-xs font-bold text-[#074F29] mb-1.5" x-text="form.jenis === 'Zakat Fitrah' && form.bentuk === 'Beras' ? 'Jenis Penyerahan' : 'Metode Pembayaran'"></label>
                                     <template x-if="!(form.jenis === 'Zakat Fitrah' && form.bentuk === 'Beras')">
                                         <select x-model="form.metodeBayar" 
-                                            class="w-full bg-white border border-[#0A6938]/40 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
+                                            class="w-full h-[42px] bg-white border border-[#0A6938]/40 rounded-xl px-3 text-xs sm:text-sm focus:outline-none focus:border-[#C69B46] text-[#074F29]">
                                             <option value="Tunai">Tunai</option>
                                             <option value="Transfer Bank">Transfer Bank</option>
                                         </select>
                                     </template>
                                     <template x-if="form.jenis === 'Zakat Fitrah' && form.bentuk === 'Beras'">
                                         <input type="text" value="Penyerahan Fisik" readonly 
-                                            class="w-full bg-[#FBF6E8] border border-[#C69B46] rounded-xl px-3 py-2 text-sm text-[#9D7328] font-bold focus:outline-none cursor-not-allowed">
+                                            class="w-full h-[42px] bg-[#FBF6E8] border border-[#C69B46] rounded-xl px-3 text-xs sm:text-sm text-[#9D7328] font-bold focus:outline-none cursor-not-allowed">
                                     </template>
                                 </div>
                             </div>
