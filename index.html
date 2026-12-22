@@ -13,6 +13,8 @@
     </script>
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- jsPDF untuk Unduh PDF Langsung (Tanpa Dialog Print Browser/macOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <!-- SheetJS (XLSX) untuk Export Excel Profesional -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <!-- FontAwesome Icons -->
@@ -64,6 +66,17 @@
         .bg-nu-gold-ribbon {
             background: linear-gradient(135deg, #8F641B 0%, #F7E5A3 28%, #C69B46 54%, #FFF6CE 76%, #9D7328 100%);
             box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(84, 54, 9, 0.45), 0 8px 20px rgba(157, 115, 40, 0.35);
+        }
+        .gold-gloss-frame {
+            background: linear-gradient(135deg, #8F641B 0%, #FFF6CE 22%, #C69B46 48%, #FFF0B3 72%, #9D7328 100%);
+            padding: 3.5px;
+            box-shadow: 0 0 22px rgba(244, 223, 149, 0.55), 0 10px 24px rgba(4, 38, 19, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+        }
+        .mode-tab-gold-active {
+            background: linear-gradient(135deg, #8F641B 0%, #FFF6CE 26%, #C69B46 52%, #FFF0B3 76%, #9D7328 100%);
+            color: #074F29;
+            border: 2px solid #074F29;
+            box-shadow: 0 0 16px rgba(244, 223, 149, 0.75), 0 6px 14px rgba(7, 79, 41, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.9);
         }
         .bg-nu-gold-ribbon-soft {
             background: linear-gradient(135deg, #FBF6E6 0%, #F4DF95 55%, #EAD082 100%);
@@ -148,12 +161,13 @@
 
         <!-- Konten Utama Tengah Splash Screen -->
         <div class="max-w-md w-full text-center space-y-5 my-auto relative z-10">
-            <!-- Emblem Masjid & Bulan Sabit -->
-            <div class="relative mx-auto w-24 h-24 md:w-28 md:h-28 flex items-center justify-center animate-float-slow">
-                <div class="absolute inset-0 rounded-3xl bg-[#F4DF95]/20 blur-xl"></div>
-                <div class="relative w-full h-full rounded-3xl bg-nu-gold-ribbon gloss-sheen border-2 border-[#FFF4CC] shadow-2xl flex flex-col items-center justify-center text-[#074F29]">
-                    <i class="fa-solid fa-mosque text-4xl md:text-5xl"></i>
-                    <span class="text-[8px] font-black tracking-widest uppercase mt-1 px-2 py-0.5 rounded-full bg-[#074F29] text-[#F4DF95]">RAMADHAN 1448H</span>
+            <!-- Emblem Logo PHBI Masjid Istiqbal -->
+            <div class="relative mx-auto w-40 h-40 md:w-44 md:h-44 flex items-center justify-center animate-float-slow">
+                <div class="absolute inset-0 rounded-3xl bg-[#F4DF95]/30 blur-2xl"></div>
+                <div class="relative w-full h-full rounded-3xl gold-gloss-frame gloss-sheen flex items-center justify-center">
+                    <div class="w-full h-full rounded-[21px] bg-white flex items-center justify-center overflow-hidden p-1">
+                        <img src="https://ztevejob.github.io/Zakat-YMI/LOGO_PHBI-removebg-preview.png" alt="Logo PHBI Masjid Istiqbal" class="w-full h-full object-contain scale-110">
+                    </div>
                 </div>
             </div>
 
@@ -304,8 +318,10 @@
         <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row justify-between items-center gap-3">
             <div class="flex items-center space-x-3 min-w-0 w-full md:w-auto justify-between md:justify-start">
                 <div class="flex items-center space-x-3.5">
-                    <div class="bg-nu-gold-ribbon p-3 rounded-2xl border border-[#FFF4CC] text-[#074F29] shrink-0 shadow-md">
-                        <i class="fa-solid fa-mosque text-2xl"></i>
+                    <div class="gold-gloss-frame gloss-sheen rounded-2xl shrink-0 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
+                        <div class="w-full h-full rounded-[13px] bg-white flex items-center justify-center overflow-hidden p-0.5">
+                            <img src="https://ztevejob.github.io/Zakat-YMI/LOGO_PHBI-removebg-preview.png" alt="Logo PHBI Masjid Istiqbal" class="w-full h-full object-contain scale-110">
+                        </div>
                     </div>
                     <div class="min-w-0 leading-snug">
                         <p class="text-[10px] sm:text-[11px] md:text-xs font-extrabold tracking-wide sm:tracking-wider uppercase text-[#F4DF95] whitespace-normal break-words">
@@ -625,21 +641,21 @@
                 <!-- PEMILIH MODE INPUT: 3 PILIHAN SEJAJAR (ZIS / TAKJIL / MEGENGAN) -->
                 <div class="bg-[#EBF5F0] p-1.5 rounded-2xl border border-[#0A6938]/35 grid grid-cols-3 gap-1.5">
                     <button type="button" @click="switchFormMode('zakat')"
-                        :class="formMode === 'zakat' ? 'bg-gradient-to-r from-[#074F29] to-[#0A6938] text-white font-bold shadow-md border border-[#074F29]' : 'text-[#074F29] hover:bg-white/80 font-semibold border border-transparent'"
+                        :class="formMode === 'zakat' ? 'mode-tab-gold-active gloss-sheen font-extrabold' : 'bg-gradient-to-r from-[#074F29] to-[#0A6938] text-white border border-[#074F29]/70 hover:brightness-110 font-semibold'"
                         class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs md:text-sm transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-hand-holding-heart" :class="formMode === 'zakat' ? 'text-[#F4DF95]' : 'text-[#0A6938]'"></i>
+                        <i class="fa-solid fa-hand-holding-heart" :class="formMode === 'zakat' ? 'text-[#074F29]' : 'text-[#F4DF95]'"></i>
                         <span>Zakat / ZIS</span>
                     </button>
                     <button type="button" @click="switchFormMode('takjil')"
-                        :class="formMode === 'takjil' ? 'bg-nu-header text-white font-bold shadow-md border border-[#C69B46]' : 'text-[#074F29] hover:bg-white/80 font-semibold border border-transparent'"
+                        :class="formMode === 'takjil' ? 'mode-tab-gold-active gloss-sheen font-extrabold' : 'bg-gradient-to-r from-[#074F29] to-[#0A6938] text-white border border-[#074F29]/70 hover:brightness-110 font-semibold'"
                         class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs md:text-sm transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-mug-hot" :class="formMode === 'takjil' ? 'text-[#F4DF95]' : 'text-[#9D7328]'"></i>
+                        <i class="fa-solid fa-mug-hot" :class="formMode === 'takjil' ? 'text-[#074F29]' : 'text-[#F4DF95]'"></i>
                         <span>Takjil</span>
                     </button>
                     <button type="button" @click="switchFormMode('megengan')"
-                        :class="formMode === 'megengan' ? 'bg-nu-gold-ribbon text-[#074F29] font-extrabold shadow-md border border-[#9D7328]' : 'text-[#074F29] hover:bg-white/80 font-semibold border border-transparent'"
+                        :class="formMode === 'megengan' ? 'mode-tab-gold-active gloss-sheen font-extrabold' : 'bg-gradient-to-r from-[#074F29] to-[#0A6938] text-white border border-[#074F29]/70 hover:brightness-110 font-semibold'"
                         class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs md:text-sm transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-utensils text-[#9D7328]"></i>
+                        <i class="fa-solid fa-utensils" :class="formMode === 'megengan' ? 'text-[#074F29]' : 'text-[#F4DF95]'"></i>
                         <span>Megengan</span>
                     </button>
                 </div>
@@ -1115,9 +1131,13 @@
                                             class="bg-[#EBF5F0] hover:bg-[#D5EBE0] text-[#074F29] border border-[#0A6938]/50 px-2 py-1 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1">
                                             <i class="fa-brands fa-whatsapp text-[#0A6938]"></i> WA
                                         </button>
-                                        <button @click="printKwitansiPDF(item)" title="Cetak Kwitansi PDF Kop Yayasan" 
+                                        <button @click="printKwitansiPDF(item)" title="Preview Kwitansi di Tab Baru" 
                                             class="bg-[#FBF6E8] hover:bg-[#F4DF95]/60 text-[#9D7328] border border-[#C69B46] px-2 py-1 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1">
-                                            <i class="fa-solid fa-file-pdf"></i> PDF
+                                            <i class="fa-solid fa-eye"></i> Preview
+                                        </button>
+                                        <button @click="downloadKwitansiPDF(item)" title="Unduh File PDF Langsung (Siap Buka di Preview Mac)" 
+                                            class="bg-[#0A6938] hover:bg-[#074F29] text-white border border-[#074F29] px-2 py-1 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-file-arrow-down"></i> PDF
                                         </button>
                                     </td>
                                 </tr>
@@ -1260,6 +1280,20 @@
     <!-- Alpine.js Logic -->
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxcMTPaJWJfIYLtTKYw2PBpFkiIs75-KLcKMeFGQ1fb7W9krOA5Giww4A38ODh3mw1j/exec";
+
+        const PHBI_LOGO_URL = "https://ztevejob.github.io/Zakat-YMI/LOGO_PHBI-removebg-preview.png";
+
+        async function urlToDataUri(url) {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) throw new Error('Gagal memuat logo');
+            const blob = await res.blob();
+            return await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
 
         function zakatApp() {
             return {
@@ -2095,27 +2129,49 @@
                         `;
                     }
 
-                    let win = window.open('', '_blank');
-                    win.document.write(`
-                        <html>
+                    const docTitle = `${isTakjil ? 'Bukti Sumbangan Takjil' : (isMegengan ? 'Bukti Sumbangan Megengan' : 'Kwitansi ZIS')} - Panitia Bulan Suci Ramadhan 1448H/2027M Yayasan Masjid Istiqbal Surabaya`;
+                    const tglCetak = new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) + ' WIB';
+
+                    const htmlDoc = `<!DOCTYPE html>
+                        <html lang="id">
                         <head>
-                            <title>${isTakjil ? 'Bukti Sumbangan Takjil' : (isMegengan ? 'Bukti Sumbangan Megengan' : 'Kwitansi ZIS')} - Panitia Bulan Suci Ramadhan 1448H/2027M Yayasan Masjid Istiqbal Surabaya</title>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                            <title>${docTitle}</title>
                             <style>
-                                body { font-family: Arial, sans-serif; padding: 20px; color: #074F29; }
-                                .kop { text-align: center; border-bottom: 3px double #C69B46; padding-bottom: 12px; margin-bottom: 20px; }
-                                .title { text-align: center; font-weight: bold; font-size: 15px; margin: 20px 0; text-decoration: underline; color: #0A6938; }
-                                .details { width: 100%; border-collapse: collapse; margin-top: 15px; }
-                                .details th, .details td { border: 1px solid #0A6938; padding: 8px 12px; font-size: 13px; text-align: left; }
-                                .details th { background: #EBF5F0; color: #074F29; width: 35%; }
+                                @page { size: 215mm 165mm; margin: 8mm 12mm; }
+                                body { font-family: Arial, sans-serif; padding: 10px 14px; color: #074F29; margin: 0; background: #fff; }
+                                .no-print-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
+                                .btn-print { background: #0A6938; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px; }
+                                .btn-close { background: #EBF5F0; color: #074F29; border: 1px solid #0A6938; padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px; }
+                                .kop { text-align: center; border-bottom: 3px double #C69B46; padding-bottom: 8px; margin-bottom: 10px; }
+                                .title { text-align: center; font-weight: bold; font-size: 13px; margin: 10px 0; text-decoration: underline; color: #0A6938; }
+                                .details { width: 100%; border-collapse: collapse; margin-top: 6px; }
+                                .details th, .details td { border: 1px solid #0A6938; padding: 5px 10px; font-size: 11.5px; text-align: left; }
+                                .details th { background: #EBF5F0; color: #074F29; width: 33%; }
+                                .ttd-wrap { display: flex; justify-content: flex-end; margin-top: 14px; font-size: 11.5px; }
+                                .ttd-box { text-align: center; min-width: 210px; }
+                                .ttd-box p { margin: 2px 0; }
+                                @media print {
+                                    .no-print-bar { display: none !important; }
+                                    body { padding: 0; }
+                                }
                             </style>
                         </head>
                         <body>
-                            <div class="kop">
-                                <p style="margin: 0 0 3px 0; font-size: 12px; color: #9D7328; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase;">PANITIA BULAN SUCI RAMADHAN 1448H/2027M</p>
-                                <h2 style="margin: 0; font-size: 19px; color: #0A6938; text-transform: uppercase; font-weight: bold;">YAYASAN MASJID ISTIQBAL</h2>
-                                <h3 style="margin: 2px 0 6px 0; font-size: 14px; color: #9D7328; letter-spacing: 3px; font-weight: bold;">S U R A B A Y A</h3>
-                                <p style="margin: 2px 0; font-size: 11px; color: #074F29;">Sekretariat : JL. Ngagel Rejo II / 27, Surabaya 60245</p>
-                                <p style="margin: 2px 0; font-size: 11px; color: #074F29;">Email : yayasanmasjidistiqbal@gmail.com</p>
+                            <div class="no-print-bar">
+                                <button type="button" class="btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
+                                <button type="button" class="btn-close" onclick="window.close()">Tutup</button>
+                            </div>
+                            <div class="kop" style="display: flex; align-items: center; justify-content: center; gap: 18px; text-align: left;">
+                                <img src="${PHBI_LOGO_URL}" alt="Logo PHBI Masjid Istiqbal" style="height: 92px; width: auto; flex-shrink: 0; object-fit: contain;">
+                                <div style="text-align: center; line-height: 1.3;">
+                                    <p style="margin: 0 0 2px 0; font-size: 12px; color: #9D7328; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase;">PANITIA BULAN SUCI RAMADHAN 1448H/2027M</p>
+                                    <h2 style="margin: 0; font-size: 20px; color: #0A6938; text-transform: uppercase; font-weight: bold;">YAYASAN MASJID ISTIQBAL</h2>
+                                    <h3 style="margin: 2px 0 4px 0; font-size: 14px; color: #9D7328; letter-spacing: 3px; font-weight: bold;">S U R A B A Y A</h3>
+                                    <p style="margin: 1px 0; font-size: 11px; color: #074F29;">Sekretariat : JL. Ngagel Rejo II / 27, Surabaya 60245</p>
+                                    <p style="margin: 1px 0; font-size: 11px; color: #074F29;">Email : yayasanmasjidistiqbal@gmail.com</p>
+                                </div>
                             </div>
                             <div class="title">${judulKwitansi}</div>
                             <table class="details">
@@ -2125,21 +2181,179 @@
                                 ${barisDetail}
                                 <tr><th>Petugas Penerima</th><td><span style="color: #0A6938; font-weight: bold;">${item.petugas}</span></td></tr>
                             </table>
-                            <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
-                                <div style="text-align: center;">
-                                    <p>Surabaya, ${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})} WIB</p>
+                            <div class="ttd-wrap">
+                                <div class="ttd-box">
+                                    <p>Surabaya, ${tglCetak}</p>
                                     <p><b>Panitia Bulan Suci Ramadhan 1448H</b></p>
                                     <br><br><br>
                                     <p><b>( ${item.petugas} )</b></p>
                                 </div>
                             </div>
-                            <script>
-                                window.onload = function() { window.print(); }
-                            <\/script>
                         </body>
-                        </html>
-                    `);
-                    win.document.close();
+                        </html>`;
+
+                    const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const win = window.open(url, '_blank');
+                    if (!win) {
+                        this.showNotification('Pop-up Diblokir', 'Izinkan pop-up browser untuk membuka preview kwitansi PDF.', 'error');
+                        URL.revokeObjectURL(url);
+                        return;
+                    }
+                    setTimeout(() => URL.revokeObjectURL(url), 60000);
+                },
+
+                async downloadKwitansiPDF(item) {
+                    if (!window.jspdf || !window.jspdf.jsPDF) {
+                        this.showNotification('Library Belum Siap', 'jsPDF gagal dimuat. Pastikan koneksi internet aktif lalu muat ulang halaman.', 'error');
+                        return;
+                    }
+
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [215, 165] });
+
+                    const isMegenganUang = item.jenis === 'Megengan - Uang';
+                    const isMegenganBarang = item.jenis === 'Megengan - Makanan/Minuman';
+                    const isMegengan = isMegenganUang || isMegenganBarang;
+
+                    const isTakjilUang = item.jenis === 'Takjil - Uang';
+                    const isTakjilBarang = item.jenis === 'Takjil - Makanan/Minuman';
+                    const isTakjil = isTakjilUang || isTakjilBarang;
+
+                    const judulKwitansi = isTakjil
+                        ? 'BUKTI PENERIMAAN SUMBANGAN TAKJIL RAMADHAN'
+                        : (isMegengan
+                            ? 'BUKTI PENERIMAAN SUMBANGAN ACARA MEGENGAN'
+                            : 'BUKTI PENERIMAAN ZIS (KWITANSI RESMI)');
+
+                    const labelPenyetor = (isMegengan || isTakjil) ? 'Nama Donatur' : 'Nama Muzakki';
+                    const tglCetak = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + ' WIB';
+
+                    // Kop Surat Yayasan + Logo PHBI (Separuh F4: 215 x 165 mm, center = 107.5mm)
+                    let textCenterX = 107.5;
+                    try {
+                        const logoDataUri = await urlToDataUri(PHBI_LOGO_URL);
+                        // Tinggi blok teks dari y=9 hingga y=33 (~24mm) -> logo 25x25mm sejajar di samping teks
+                        doc.addImage(logoDataUri, 'PNG', 34, 8.5, 25, 25);
+                        textCenterX = 120;
+                    } catch (e) {
+                        console.warn('Logo PHBI gagal dimuat ke jsPDF:', e);
+                    }
+
+                    doc.setTextColor(157, 115, 40);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9.5);
+                    doc.text('PANITIA BULAN SUCI RAMADHAN 1448H/2027M', textCenterX, 12.5, { align: 'center' });
+
+                    doc.setTextColor(10, 105, 56);
+                    doc.setFontSize(15);
+                    doc.text('YAYASAN MASJID ISTIQBAL', textCenterX, 19, { align: 'center' });
+
+                    doc.setTextColor(157, 115, 40);
+                    doc.setFontSize(10.5);
+                    doc.text('S U R A B A Y A', textCenterX, 24, { align: 'center' });
+
+                    doc.setTextColor(7, 79, 41);
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(8.5);
+                    doc.text('Sekretariat : JL. Ngagel Rejo II / 27, Surabaya 60245', textCenterX, 28.5, { align: 'center' });
+                    doc.text('Email : yayasanmasjidistiqbal@gmail.com', textCenterX, 32.5, { align: 'center' });
+
+                    // Garis Ganda Kop
+                    doc.setDrawColor(198, 155, 70);
+                    doc.setLineWidth(0.7);
+                    doc.line(14, 36, 201, 36);
+                    doc.setLineWidth(0.25);
+                    doc.line(14, 37.3, 201, 37.3);
+
+                    // Judul Kwitansi
+                    doc.setTextColor(10, 105, 56);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(11);
+                    doc.text(judulKwitansi, 107.5, 44, { align: 'center' });
+                    const titleWidth = doc.getTextWidth(judulKwitansi);
+                    doc.setDrawColor(10, 105, 56);
+                    doc.setLineWidth(0.35);
+                    doc.line(107.5 - titleWidth / 2, 45.2, 107.5 + titleWidth / 2, 45.2);
+
+                    // Susun Baris Tabel
+                    const rows = [
+                        ['No. Transaksi / Waktu', String(this.formatWIB(item.timestamp) || '-')],
+                        [labelPenyetor, String(item.nama || '-')],
+                        ['No. Telepon / WA', String(item.phone || '-')]
+                    ];
+
+                    if (isTakjilBarang || isMegenganBarang) {
+                        rows.push(['Kategori Sumbangan', String(item.jenis || '-')]);
+                        rows.push(['Penyerahan & Bentuk', `${item.metodeBayar || '-'} (${item.bentuk || '-'})`]);
+                        rows.push(['Jumlah / Qty', `${item.jumlahJiwa || 0} Item / Porsi`]);
+                        rows.push(['Rincian Item & Catatan', String(item.keterangan || '-')]);
+                    } else if (isTakjilUang || isMegenganUang) {
+                        rows.push(['Kategori Sumbangan', String(item.jenis || '-')]);
+                        rows.push(['Metode Pembayaran', `${item.metodeBayar || '-'} (${item.bentuk || '-'})`]);
+                        rows.push(['Nominal Sumbangan', this.formatRupiah(item.nominal)]);
+                        rows.push(['Keterangan', String(item.keterangan || '-')]);
+                    } else {
+                        const nilaiBayar = item.jenis === 'Zakat Fitrah' && item.bentuk === 'Beras'
+                            ? `${item.nominal} Kg Beras`
+                            : this.formatRupiah(item.nominal);
+                        rows.push(['Jenis Dana', String(item.jenis || '-')]);
+                        rows.push(['Metode Pembayaran', `${item.metodeBayar || '-'} (${item.bentuk || '-'})`]);
+                        if (item.jenis === 'Zakat Fitrah') {
+                            rows.push(['Jumlah Jiwa', `${item.jumlahJiwa || 0} Jiwa`]);
+                        }
+                        rows.push(['Nominal / Berat', nilaiBayar]);
+                        rows.push(['Keterangan', String(item.keterangan || '-')]);
+                    }
+
+                    rows.push(['Petugas Penerima', String(item.petugas || '-')]);
+
+                    // Gambar Tabel Manual (Presisi untuk Separuh F4 215 x 165 mm)
+                    const startX = 14;
+                    const col1W = 60;
+                    const col2W = 127;
+                    let y = 50;
+
+                    doc.setFontSize(9.5);
+                    rows.forEach(([label, val]) => {
+                        const wrappedVal = doc.splitTextToSize(val, col2W - 6);
+                        const rowH = Math.max(7.8, wrappedVal.length * 4.5 + 3.2);
+
+                        // Background kolom label
+                        doc.setFillColor(235, 245, 240);
+                        doc.setDrawColor(10, 105, 56);
+                        doc.setLineWidth(0.25);
+                        doc.rect(startX, y, col1W, rowH, 'FD');
+                        doc.rect(startX + col1W, y, col2W, rowH, 'S');
+
+                        // Teks label
+                        doc.setTextColor(7, 79, 41);
+                        doc.setFont('helvetica', 'bold');
+                        doc.text(label, startX + 3, y + 5.2);
+
+                        // Teks value
+                        doc.setTextColor(7, 79, 41);
+                        doc.setFont('helvetica', (label === labelPenyetor || label.includes('Nominal') || label === 'Petugas Penerima') ? 'bold' : 'normal');
+                        doc.text(wrappedVal, startX + col1W + 3, y + 5.2);
+
+                        y += rowH;
+                    });
+
+                    // Blok Tanda Tangan
+                    y += 8;
+                    const signX = 158;
+                    doc.setTextColor(7, 79, 41);
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(9.5);
+                    doc.text(`Surabaya, ${tglCetak}`, signX, y, { align: 'center' });
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Panitia Bulan Suci Ramadhan 1448H', signX, y + 5, { align: 'center' });
+                    doc.text(`( ${item.petugas || '-'} )`, signX, y + 22, { align: 'center' });
+
+                    const safeName = String(item.nama || 'jamaah').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '');
+                    const prefix = isTakjil ? 'Takjil' : (isMegengan ? 'Megengan' : 'ZIS');
+                    doc.save(`Kwitansi_${prefix}_${safeName}.pdf`);
+                    this.showNotification('PDF Diunduh', 'File kwitansi PDF siap dibuka langsung di aplikasi Preview Mac.', 'success');
                 },
 
                 get petugasStats() {
